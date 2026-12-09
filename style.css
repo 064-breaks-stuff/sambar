@@ -90,9 +90,7 @@ font-size:48px;font-weight:700;padding:24px 56px;border-radius:24px;letter-spaci
 .card:hover{transform:translateY(-6px);border-color:#9db9ee;box-shadow:0 30px 60px rgba(21,88,214,.18)}
 .card button,#backbtn{background:linear-gradient(135deg,#1558d6,#2f7bff);box-shadow:0 10px 24px rgba(21,88,214,.28)}
 #barfill{background:linear-gradient(90deg,#1558d6,#5b9bff)}
-#diagram{background-image:radial-gradient(rgba(21,88,214,.16) 2px,transparent 2.6px);background-size:48px 48px;
- -webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 45%,transparent 100%);
- mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 45%,transparent 100%)}
+#diagram{background-image:radial-gradient(rgba(21,88,214,.16) 2px,transparent 2.6px);background-size:48px 48px}
 .node .box{filter:drop-shadow(0 8px 14px rgba(14,27,54,.10))}
 .node.active .box{filter:drop-shadow(0 0 16px rgba(21,88,214,.35))}
 .dot{filter:drop-shadow(0 0 10px rgba(21,88,214,.7))}
