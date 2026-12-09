@@ -1,8 +1,9 @@
 (function(){
 'use strict';
-var STEP_MS=3000, NS='http://www.w3.org/2000/svg', HW=120, HH=75;
+var STEP_MS=3000, NS='http://www.w3.org/2000/svg', HW=120, HH=90;
+var KIND={globe:'system',db:'system',flow:'system',cal:'system',clock:'system',user:'person',users:'person',chat:'message',mail:'message',bell:'message',form:'message',alert:'message',shield:'control',check:'control',search:'control'};
 var $=function(id){return document.getElementById(id);};
-var stage=$('stage'), hub=$('hub'), jr=$('journey'), endc=$('end'), svg=$('diagram');
+var stage=$('stage'), hub=$('hub'), jr=$('journey'), svg=$('diagram');
 var mode='hub', run=null, rafId=0;
 
 function fit(){
@@ -27,13 +28,23 @@ function anchor(c,to){
   var t=Math.min(tx,ty);
   return {x:c.x+dx*t,y:c.y+dy*t};
 }
+function wrapSub(s){
+  if(s.length<=21){return [s];}
+  var mid=s.length/2, best=-1, bd=1e9;
+  for(var i=0;i<s.length;i++){
+    if(s.charAt(i)===' '){var dd=Math.abs(i-mid); if(dd<bd){bd=dd;best=i;}}
+  }
+  if(best<0){return [s];}
+  return [s.slice(0,best), s.slice(best+1)];
+}
 
 function buildHub(){
   var box=$('cards'); box.innerHTML='';
   WORKFLOWS.forEach(function(w,i){
     var d=document.createElement('div'); d.className='card';
+    d.style.setProperty('--acc',w.accent); d.style.setProperty('--acc2',w.accent2); d.style.setProperty('--soft',w.soft);
     d.innerHTML='<div class="top"><span class="num">Workflow '+(i+1)+'</span>'+
-      '<svg viewBox="0 0 24 24">'+ICONS[w.icon]+'</svg></div>'+
+      '<span class="ico"><svg viewBox="0 0 24 24">'+ICONS[w.icon]+'</svg></span></div>'+
       '<h3>'+w.title+'</h3><p>'+w.purpose+'</p>'+
       '<div class="meta">'+w.steps.length+' steps &middot; about '+(w.steps.length*STEP_MS/1000)+' seconds</div>'+
       '<button type="button">Start journey</button>';
@@ -46,8 +57,11 @@ function startJourney(wi){
   var w=WORKFLOWS[wi];
   cancelAnimationFrame(rafId);
   if(document.activeElement&&document.activeElement.blur){document.activeElement.blur();}
-  hub.hidden=true; endc.hidden=true; jr.hidden=false;
+  hub.hidden=true; jr.hidden=false;
   stage.classList.remove('paused'); $('paused').hidden=true; $('pauselabel').textContent='Pause';
+  jr.style.setProperty('--acc',w.accent); jr.style.setProperty('--acc2',w.accent2); jr.style.setProperty('--soft',w.soft);
+  $('backbtn').hidden=true; $('keys').hidden=false;
+  svg.removeAttribute('class');
   svg.innerHTML='';
   run={w:w,wi:wi,i:-1,t:0,paused:false,last:performance.now(),nodes:{},edges:[],vis:[]};
   $('jnum').textContent='Workflow '+(wi+1);
@@ -58,13 +72,17 @@ function startJourney(wi){
   Object.keys(w.nodes).forEach(function(id){
     var n=w.nodes[id];
     var g=el('g',{transform:'translate('+n.x+' '+n.y+')'},gN);
-    g.setAttribute('class','node');
+    g.setAttribute('class','node k-'+KIND[n.icon]);
     var c=el('g',{},g); c.setAttribute('class','card2');
-    var ring=el('rect',{x:-HW,y:-HH,width:2*HW,height:2*HH,rx:22},c); ring.setAttribute('class','ring');
-    var box=el('rect',{x:-HW,y:-HH,width:2*HW,height:2*HH,rx:22},c); box.setAttribute('class','box');
-    var ic=el('g',{transform:'translate(-26 -62) scale(2.2)'},c); ic.setAttribute('class','icon'); ic.innerHTML=ICONS[n.icon];
-    var l1=el('text',{x:0,y:28},c); l1.setAttribute('class','lbl'); l1.textContent=n.label;
-    var l2=el('text',{x:0,y:54},c); l2.setAttribute('class','sublbl'); l2.textContent=n.sub;
+    var ring=el('rect',{x:-HW,y:-HH,width:2*HW,height:2*HH,rx:24},c); ring.setAttribute('class','ring');
+    var box=el('rect',{x:-HW,y:-HH,width:2*HW,height:2*HH,rx:24},c); box.setAttribute('class','box');
+    var bd=el('circle',{cx:0,cy:-42,r:36},c); bd.setAttribute('class','badge');
+    var ic=el('g',{transform:'translate(-31.2 -73.2) scale(2.6)'},c); ic.setAttribute('class','icon'); ic.innerHTML=ICONS[n.icon];
+    var l1=el('text',{x:0,y:30},c); l1.setAttribute('class','lbl'); l1.textContent=n.label;
+    var sl=wrapSub(n.sub);
+    sl.forEach(function(line,li){
+      var l2=el('text',{x:0,y:(sl.length===1?60:55)+li*24},c); l2.setAttribute('class','sublbl'); l2.textContent=line;
+    });
     run.nodes[id]=g;
   });
 
@@ -182,17 +200,34 @@ function toHub(){
   cancelAnimationFrame(rafId);
   mode='hub'; run=null;
   stage.classList.remove('paused'); $('paused').hidden=true;
+  $('backbtn').hidden=true; $('keys').hidden=false;
+  svg.removeAttribute('class');
   svg.innerHTML='';
-  jr.hidden=true; endc.hidden=true; hub.hidden=false;
+  jr.hidden=true; hub.hidden=false;
 }
 function finish(){
   cancelAnimationFrame(rafId);
-  var title=run.w.title;
-  mode='end';
+  mode='done';
   stage.classList.remove('paused'); $('paused').hidden=true;
-  $('endtitle').textContent=title;
-  svg.innerHTML='';
-  jr.hidden=true; hub.hidden=true; endc.hidden=false;
+  Object.keys(run.nodes).forEach(function(id){
+    var g=run.nodes[id];
+    g.classList.add('vis'); g.classList.remove('hit'); g.classList.remove('active');
+  });
+  run.edges.forEach(function(e){
+    e.path.setAttribute('class','edge'); e.path.style.strokeDashoffset=0;
+    e.arrow.setAttribute('class','arrow'); e.arrow.style.opacity=1;
+    e.dot.style.opacity=0;
+  });
+  svg.setAttribute('class','done');
+  $('barfill').style.width='100%';
+  var pi=$('pips').children;
+  for(var p=0;p<pi.length;p++){pi[p].className='on';}
+  $('cstep').textContent='All '+run.w.steps.length+' steps shown';
+  $('ctitle').textContent='Workflow complete';
+  $('ctext').textContent='';
+  var cap=$('caption'); cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+  $('keys').hidden=true;
+  $('backbtn').hidden=false;
 }
 
 document.addEventListener('keydown',function(e){
@@ -200,7 +235,7 @@ document.addEventListener('keydown',function(e){
   if(mode==='journey'){
     if(isSpace){e.preventDefault(); if(!e.repeat){togglePause();} }
     else if(e.key==='Escape'){e.preventDefault(); toHub();}
-  } else if(mode==='end'){
+  } else if(mode==='done'){
     if(isSpace||e.key==='Escape'){e.preventDefault();}
   }
 });

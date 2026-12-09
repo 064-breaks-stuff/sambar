@@ -15,7 +15,7 @@
     <h1>Automation workflows</h1>
     <p class="sub">Select a workflow to watch it run, start to finish.</p>
     <div id="cards"></div>
-    <p class="hint">Once started: Space pauses and resumes. Esc exits.</p>
+    <p class="hint">Once started: <b>Space</b> pauses and resumes. <b>Esc</b> exits.</p>
   </section>
 
   <section id="journey" hidden>
@@ -24,24 +24,23 @@
       <span id="jnum"></span>
       <h2 id="jtitle"></h2>
     </header>
+    <div id="legend">
+      <span class="lg k-system"><i></i>System</span>
+      <span class="lg k-person"><i></i>Person</span>
+      <span class="lg k-message"><i></i>Message or alert</span>
+      <span class="lg k-control"><i></i>Safety check</span>
+    </div>
+    <div id="panel"></div>
     <svg id="diagram" viewBox="0 0 1920 700" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="caption">
       <div id="cstep"></div>
       <h3 id="ctitle"></h3>
       <p id="ctext"></p>
+      <button id="backbtn" type="button" hidden>Back to all workflows</button>
     </div>
     <div id="pips"></div>
     <div id="keys"><b>Space</b> <span id="pauselabel">Pause</span> &nbsp;&middot;&nbsp; <b>Esc</b> Exit</div>
     <div id="paused" hidden>Paused</div>
-  </section>
-
-  <section id="end" hidden>
-    <div class="endcard">
-      <div class="tick"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></div>
-      <h2>Journey complete</h2>
-      <p id="endtitle"></p>
-      <button id="backbtn" type="button">Back to all workflows</button>
-    </div>
   </section>
 
 </div>

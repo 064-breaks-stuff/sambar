@@ -21,7 +21,7 @@ var X6=[150,474,798,1122,1446,1770];
 
 var WORKFLOWS=[
 {
- id:"w1", icon:"chat",
+ id:"w1", icon:"chat", accent:"#1558d6", accent2:"#4f8df5", soft:"#e6eefc",
  title:"Lead welcome, follow-up and feedback",
  purpose:"Every new lead is welcomed within about a minute, followed up once if silent, and asked for feedback after speaking with your team.",
  nodes:{
@@ -41,7 +41,7 @@ var WORKFLOWS=[
   {t:"The CRM starts the workflow",d:"The CRM's lead-created event triggers exactly one workflow per lead, so nobody receives a duplicate welcome.",edges:[["crm","auto"]]},
   {t:"Automatic checks run",d:"Phone number format, consent and a 30-day duplicate check all pass before anything is sent.",edges:[["auto","chk"]]},
   {t:"Welcome sent within a minute",d:"The lead is thanked and told a representative will be in touch, on WhatsApp first with email as the fallback.",edges:[["chk","msg"],["msg","lead"]]},
-  {t:"Everything is recorded",d:"Each message is logged as a note in the CRM and the lead's status moves to Welcomed.",edges:[["msg","crm",-300]]},
+  {t:"Everything is recorded",d:"Each message is logged as a note in the CRM and the lead's status moves to Welcomed.",edges:[["msg","crm",-250]]},
   {t:"A sweeper checks twice a day",d:"At 10:00 and 17:00 IST it looks for replies, booked calls or CRM stage changes. Nothing waits in a long timer.",edges:[["lead","sweep"]]},
   {t:"No response? One follow-up",d:"If there is no response after the set number of days (2 by default), a single follow-up goes out. No further automated messages follow.",edges:[["sweep","fu"]]},
   {t:"Responded? Feedback comes next",d:"After the set number of days from the response (3 by default), a short feedback form is sent. The lead ID travels with the link.",edges:[["sweep","fb",260]]},
@@ -50,7 +50,7 @@ var WORKFLOWS=[
  ]
 },
 {
- id:"w2", icon:"cal",
+ id:"w2", icon:"cal", accent:"#6d3fd1", accent2:"#9b72f2", soft:"#efe9fc",
  title:"Payment reminders",
  purpose:"Instalment reminders go out before, on and after the due day on a fixed schedule, without ever messaging someone who has already paid.",
  nodes:{
@@ -69,18 +69,18 @@ var WORKFLOWS=[
  steps:[
   {t:"A schedule for every instalment",d:"Weekly, monthly or milestone instalments are listed up front, with amount, due date and status visible and editable.",edges:[["sched","srcs"]]},
   {t:"Always in sync with your records",d:"A nightly sync copies the latest payment data from your system of record into the schedule.",edges:[["srcs","auto"]]},
-  {t:"Paid status is re-checked first",d:"Just before any message, the paid status is read again from the source. A customer who has paid never gets a reminder.",edges:[["auto","paid"],["paid","srcs",-300]]},
+  {t:"Paid status is re-checked first",d:"Just before any message, the paid status is read again from the source. A customer who has paid never gets a reminder.",edges:[["auto","paid"],["paid","srcs",-250]]},
   {t:"Three days before: reminder 1",d:"Ahead of the due date, the amount, unit, project and due date go out by WhatsApp or email.",edges:[["paid","r1"],["r1","payer"]]},
   {t:"One day before: reminder 2",d:"If it is still unpaid, a second reminder goes out the day before the due date.",edges:[["r1","r2"]],focus:["payer"]},
   {t:"Due day: reminder 3",d:"At 10:00 IST on the due day, the amount, unit, project and due date go out by WhatsApp or email.",edges:[["r2","r3"]],focus:["payer"]},
   {t:"One day after: reminder 4",d:"If it is still unpaid, a follow-up goes out noting the instalment is now 1 day overdue.",edges:[["r3","r4"]],focus:["payer"]},
   {t:"Three days after: final reminder",d:"The last automated follow-up goes out, and a task is created for the accounts or sales manager. No further automated messages.",edges:[["r4","r5"],["r5","mgr"]],focus:["payer"]},
-  {t:"A reply pauses everything",d:"Any reply from the customer pauses reminders for 48 hours and alerts accounts, because a reply often means already paid.",edges:[["payer","auto",-300],["auto","mgr"]]},
+  {t:"A reply pauses everything",d:"Any reply from the customer pauses reminders for 48 hours and alerts accounts, because a reply often means already paid.",edges:[["payer","auto",-250],["auto","mgr"]]},
   {t:"Safe by design",d:"Disputed or paused instalments are skipped. If the source cannot be read, an alert is raised instead of sending blind.",focus:["paid"]}
  ]
 },
 {
- id:"w3", icon:"users",
+ id:"w3", icon:"users", accent:"#0b7285", accent2:"#22a6bd", soft:"#e0f3f7",
  title:"Channel partner lead credit",
  purpose:"When a lead comes through a channel partner, the partner is told automatically that the lead has been credited to them.",
  nodes:{
