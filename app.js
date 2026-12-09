@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var STEP_MS=5000, NS='http://www.w3.org/2000/svg', HW=120, HH=75;
+var STEP_MS=3000, NS='http://www.w3.org/2000/svg', HW=120, HH=75;
 var $=function(id){return document.getElementById(id);};
 var stage=$('stage'), hub=$('hub'), jr=$('journey'), endc=$('end'), svg=$('diagram');
 var mode='hub', run=null, rafId=0;
@@ -135,7 +135,7 @@ function render(){
   (s.focus||[]).forEach(function(f){active[f]=1;});
   run.edges.forEach(function(e){
     if(e.si!==i){return;}
-    var p=clamp((t-500-e.k*1100)/1000,0,1), ep=ease(p);
+    var p=clamp((t-300-e.k*700)/600,0,1), ep=ease(p);
     e.path.style.strokeDashoffset=e.len*(1-ep);
     if(p>0&&p<1){
       var pt=e.path.getPointAtLength(e.len*ep);

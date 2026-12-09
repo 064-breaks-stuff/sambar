@@ -75,3 +75,28 @@ font-size:48px;font-weight:700;padding:24px 56px;border-radius:24px;letter-spaci
 .endcard p{font-size:36px;color:var(--muted);margin-top:16px}
 #backbtn{margin-top:70px;font-size:34px;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:18px;padding:24px 70px}
 #backbtn:hover{background:#0f46ad}
+
+/* ---- Aesthetic layer (delete this block to revert) ---- */
+#stage{background:
+ radial-gradient(1100px 650px at 88% -8%,rgba(21,88,214,.11),transparent 62%),
+ radial-gradient(900px 600px at 0% 112%,rgba(21,88,214,.08),transparent 60%),
+ var(--bg)}
+#hub h1{background:linear-gradient(90deg,#0e1b36 20%,#1558d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+ box-shadow:0 22px 48px rgba(21,88,214,.10);animation:rise .6s ease-out backwards}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#1558d6,#5b9bff)}
+.card:nth-child(2){animation-delay:.08s}
+.card:nth-child(3){animation-delay:.16s}
+.card:hover{transform:translateY(-6px);border-color:#9db9ee;box-shadow:0 30px 60px rgba(21,88,214,.18)}
+.card button,#backbtn{background:linear-gradient(135deg,#1558d6,#2f7bff);box-shadow:0 10px 24px rgba(21,88,214,.28)}
+#barfill{background:linear-gradient(90deg,#1558d6,#5b9bff)}
+#diagram{background-image:radial-gradient(rgba(21,88,214,.16) 2px,transparent 2.6px);background-size:48px 48px;
+ -webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 45%,transparent 100%);
+ mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 45%,transparent 100%)}
+.node .box{filter:drop-shadow(0 8px 14px rgba(14,27,54,.10))}
+.node.active .box{filter:drop-shadow(0 0 16px rgba(21,88,214,.35))}
+.dot{filter:drop-shadow(0 0 10px rgba(21,88,214,.7))}
+#caption{border-left:8px solid var(--accent);padding-left:32px;margin-left:-40px}
+#paused{backdrop-filter:blur(6px)}
+.tick svg{filter:drop-shadow(0 12px 22px rgba(21,88,214,.25))}
+.endcard{animation:rise .6s ease-out}

@@ -17,6 +17,7 @@ alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.3"/>'
 };
 
 var X=[200,560,920,1280,1640], R1=210, R2=500;
+var X6=[150,474,798,1122,1446,1770];
 
 var WORKFLOWS=[
 {
@@ -51,27 +52,29 @@ var WORKFLOWS=[
 {
  id:"w2", icon:"cal",
  title:"Payment reminders",
- purpose:"Instalment reminders go out on the due day and escalate on a fixed schedule, without ever messaging someone who has already paid.",
+ purpose:"Instalment reminders go out before, on and after the due day on a fixed schedule, without ever messaging someone who has already paid.",
  nodes:{
   sched:{x:X[0],y:R1,icon:"cal",label:"Payment schedule",sub:"Every instalment"},
   srcs:{x:X[1],y:R1,icon:"db",label:"Billing source",sub:"Sheet, CRM, Zoho, Tally"},
   auto:{x:X[2],y:R1,icon:"flow",label:"Automation",sub:"Nightly sync"},
   paid:{x:X[3],y:R1,icon:"check",label:"Paid check",sub:"Before every send"},
   payer:{x:X[4],y:R1,icon:"user",label:"Customer",sub:"Receives reminders"},
-  r1:{x:X[4],y:R2,icon:"bell",label:"Reminder 1",sub:"Due day, 10:00 IST"},
-  r2:{x:X[3],y:R2,icon:"bell",label:"Reminder 2",sub:"Due day + 3"},
-  r3:{x:X[2],y:R2,icon:"bell",label:"Reminder 3",sub:"Due day + 7"},
-  r4:{x:X[1],y:R2,icon:"bell",label:"Reminder 4",sub:"Due day + 14"},
-  mgr:{x:X[0],y:R2,icon:"alert",label:"Accounts manager",sub:"Tasks and alerts"}
+  r1:{x:X6[5],y:R2,icon:"bell",label:"Reminder 1",sub:"3 days before"},
+  r2:{x:X6[4],y:R2,icon:"bell",label:"Reminder 2",sub:"1 day before"},
+  r3:{x:X6[3],y:R2,icon:"bell",label:"Reminder 3",sub:"Due day, 10:00 IST"},
+  r4:{x:X6[2],y:R2,icon:"bell",label:"Reminder 4",sub:"1 day after"},
+  r5:{x:X6[1],y:R2,icon:"bell",label:"Reminder 5",sub:"3 days after"},
+  mgr:{x:X6[0],y:R2,icon:"alert",label:"Accounts manager",sub:"Tasks and alerts"}
  },
  steps:[
   {t:"A schedule for every instalment",d:"Weekly, monthly or milestone instalments are listed up front, with amount, due date and status visible and editable.",edges:[["sched","srcs"]]},
   {t:"Always in sync with your records",d:"A nightly sync copies the latest payment data from your system of record into the schedule.",edges:[["srcs","auto"]]},
   {t:"Paid status is re-checked first",d:"Just before any message, the paid status is read again from the source. A customer who has paid never gets a reminder.",edges:[["auto","paid"],["paid","srcs",-300]]},
-  {t:"Due day: reminder 1",d:"At 10:00 IST on the due day, the amount, unit, project and due date go out by WhatsApp or email.",edges:[["paid","r1"],["r1","payer"]]},
-  {t:"Three days later: reminder 2",d:"If it is still unpaid, a follow-up goes out noting how many days overdue the instalment is.",edges:[["r1","r2"]],focus:["payer"]},
-  {t:"Seven days later: reminder 3",d:"A second follow-up goes out, again only after the paid status is checked.",edges:[["r2","r3"]],focus:["payer"]},
-  {t:"Fourteen days later: final reminder",d:"The last automated follow-up goes out, and a task is created for the accounts or sales manager. No further automated messages.",edges:[["r3","r4"],["r4","mgr"]],focus:["payer"]},
+  {t:"Three days before: reminder 1",d:"Ahead of the due date, the amount, unit, project and due date go out by WhatsApp or email.",edges:[["paid","r1"],["r1","payer"]]},
+  {t:"One day before: reminder 2",d:"If it is still unpaid, a second reminder goes out the day before the due date.",edges:[["r1","r2"]],focus:["payer"]},
+  {t:"Due day: reminder 3",d:"At 10:00 IST on the due day, the amount, unit, project and due date go out by WhatsApp or email.",edges:[["r2","r3"]],focus:["payer"]},
+  {t:"One day after: reminder 4",d:"If it is still unpaid, a follow-up goes out noting the instalment is now 1 day overdue.",edges:[["r3","r4"]],focus:["payer"]},
+  {t:"Three days after: final reminder",d:"The last automated follow-up goes out, and a task is created for the accounts or sales manager. No further automated messages.",edges:[["r4","r5"],["r5","mgr"]],focus:["payer"]},
   {t:"A reply pauses everything",d:"Any reply from the customer pauses reminders for 48 hours and alerts accounts, because a reply often means already paid.",edges:[["payer","auto",-300],["auto","mgr"]]},
   {t:"Safe by design",d:"Disputed or paused instalments are skipped. If the source cannot be read, an alert is raised instead of sending blind.",focus:["paid"]}
  ]
