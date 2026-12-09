@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Automation workflows</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <section id="hub">
+    <h1>Automation workflows</h1>
+    <p class="sub">Select a workflow to watch it run, start to finish.</p>
+    <div id="cards"></div>
+    <p class="hint">Once started: Space pauses and resumes. Esc exits.</p>
+  </section>
+
+  <section id="journey" hidden>
+    <div id="bar"><i id="barfill"></i></div>
+    <header>
+      <span id="jnum"></span>
+      <h2 id="jtitle"></h2>
+    </header>
+    <svg id="diagram" viewBox="0 0 1920 700" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="caption">
+      <div id="cstep"></div>
+      <h3 id="ctitle"></h3>
+      <p id="ctext"></p>
+    </div>
+    <div id="pips"></div>
+    <div id="keys"><b>Space</b> <span id="pauselabel">Pause</span> &nbsp;&middot;&nbsp; <b>Esc</b> Exit</div>
+    <div id="paused" hidden>Paused</div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="endcard">
+      <div class="tick"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></div>
+      <h2>Journey complete</h2>
+      <p id="endtitle"></p>
+      <button id="backbtn" type="button">Back to all workflows</button>
+    </div>
+  </section>
+
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
